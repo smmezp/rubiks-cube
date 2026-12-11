@@ -142,6 +142,9 @@
   /* endereços: …/rubiks-cube/ = Básico, …/rubiks-cube/cfop/ = Avançado (CFOP) */
   const SITE_ROOT = new URL('./', document.baseURI).pathname; // "/rubiks-cube/" no GitHub Pages, "/" local
   const modeUrl = (m) => SITE_ROOT + (m === 'advanced' ? 'cfop/' : '');
+  // a troca de modo muda o endereço sem recarregar: o link do timer precisa partir da raiz,
+  // senão 'timer/' viraria /cfop/timer/
+  $$('.timer-link').forEach((link) => { link.href = SITE_ROOT + 'timer/'; });
   const modeFromPath = () => (/\/cfop\/?$/.test(location.pathname) ? 'advanced' : 'basic');
 
   function switchMode(m, opts = {}) {
