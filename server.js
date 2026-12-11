@@ -7,6 +7,7 @@ const path = require('path');
 const PORT = Number(process.env.PORT) || 5173;
 const ROOT = __dirname;
 const TYPES = {
+  '.mp4': 'video/mp4',
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',

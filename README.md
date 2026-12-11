@@ -52,6 +52,7 @@ js/data.js        algoritmos F2L / OLL / PLL
 js/app.js         interface, passos do método básico e player
 js/i18n.js        textos em inglês e português
 js/timer.js       lógica do timer
+js/awake.js       mantém a tela do celular ligada (Wake Lock + vídeo silencioso de reserva)
 ```
 
 ## Créditos

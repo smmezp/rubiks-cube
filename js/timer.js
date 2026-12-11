@@ -17,7 +17,7 @@
    ========================================================= */
 (function () {
   'use strict';
-  const { Cube, Cube3D, I18N } = window;
+  const { Cube, Cube3D, I18N, Awake } = window;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -43,7 +43,7 @@
       g.dataset.langActive = lang;
     });
     $$('[data-lang]').forEach((b) => { const on = b.dataset.lang === lang; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
-    renderAll(); showStatus();
+    renderAll(); showStatus(); showAwake();
   }
 
   /* =========================================================
@@ -140,31 +140,20 @@
     pad.dataset.phase = p;
     document.body.classList.toggle('is-timing', p === 'running' || p === 'ready' || p === 'hold' || p === 'inspect');
     showStatus();
-    // tela ligada: durante inspeção/resolução, e um tempinho depois para embaralhar a próxima
-    if (p === 'idle' || p === 'stopped') keepAwakeFor(2 * 60 * 1000);
-    else keepAwake();
+    // tela do celular ligada: sem limite resolvendo, e mais 10 min para embaralhar a próxima (js/awake.js)
+    if (p === 'idle' || p === 'stopped') Awake.holdFor(10 * 60 * 1000);
+    else Awake.hold();
   }
+  /** Diz se a tela está mesmo travada ligada (só em celular/tablet, depois da 1ª resolução). */
+  function showAwake() {
+    const el = $('#tm-awake');
+    const st = Awake.state;
+    el.hidden = !touch || st === 'off';
+    el.classList.toggle('is-blocked', st === 'blocked');
+    el.textContent = t({ blocked: 'tm.awakeBlocked', video: 'tm.awakeVideo' }[st] || 'tm.awakeOn');
+  }
+  Awake.onchange = showAwake;
 
-  /* ---------- não deixar a tela do celular apagar (Screen Wake Lock) ---------- */
-  let wakeLock = null, wakeTimer = 0, wakeWanted = false;
-  async function keepAwake() {
-    wakeWanted = true;
-    clearTimeout(wakeTimer);
-    if (wakeLock || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
-    try {
-      wakeLock = await navigator.wakeLock.request('screen');
-      wakeLock.addEventListener('release', () => { wakeLock = null; });
-    } catch (e) { wakeLock = null; /* bateria fraca, permissão ou navegador sem suporte */ }
-  }
-  function keepAwakeFor(ms) {
-    if (!wakeLock && !wakeWanted) return; // nunca resolveu nada: não precisa segurar a tela
-    clearTimeout(wakeTimer);
-    wakeTimer = setTimeout(() => { wakeWanted = false; if (wakeLock) wakeLock.release().catch(() => {}); }, ms);
-  }
-  // o sistema solta a trava quando a aba fica oculta; ao voltar, pega de novo se ainda precisa
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && wakeWanted) keepAwake().then(() => { if (phase === 'idle') keepAwakeFor(2 * 60 * 1000); });
-  });
   function showStatus() {
     const msg = {
       idle: inspectionEl.checked ? t(touch ? 'tm.hintInspectTouch' : 'tm.hintInspect') : t(touch ? 'tm.hintTouch' : 'tm.hint'),

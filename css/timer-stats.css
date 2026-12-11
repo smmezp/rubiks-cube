@@ -31,6 +31,10 @@ body.is-timing .tm-keys { opacity: 0; }
 
 /* ---------- opções ---------- */
 .tm-options { display: flex; flex-direction: column; gap: 12px; }
+.tm-awake { font-size: .86rem; color: var(--ink-2); }
+.tm-awake::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: #00a650; }
+.tm-awake.is-blocked { color: var(--accent-text); }
+.tm-awake.is-blocked::before { background: #e4002b; }
 
 /* ---------- tabela de estatísticas (atual × melhor) ---------- */
 .tm-stats-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
