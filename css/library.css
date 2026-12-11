@@ -23,3 +23,27 @@
 .lp-filter { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
 .lp-filter button { border: 0; background: none; color: var(--ink-2); font: 600 .82rem "Onest", sans-serif; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
 .lp-filter button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); }
+
+/* ---------- cruz mais rápida ---------- */
+.stage-link { display: inline-block; margin-top: 10px; padding: 6px 0; font-size: .9rem; font-weight: 600; color: var(--accent-text); text-underline-offset: 3px; }
+.fc-row { display: grid; grid-template-columns: 220px 1fr; gap: 12px 32px; padding: 26px 0; border-top: 1px solid var(--line); }
+.fc-row ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 28px; }
+.fc-row li { color: var(--ink-2); font-size: .96rem; line-height: 1.55; }
+.fc-row li strong { display: block; margin-bottom: 4px; color: var(--ink); }
+.fc-order { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.fc-order strong { color: var(--ink); }
+.fc-order ol { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; }
+.fc-order li { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); }
+.fc-order li i { width: 20px; height: 20px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25); }
+.fc-sub { margin-top: 40px; }
+.fc-sub + .note { margin-top: 8px; }
+.fc-tricks { grid-template-columns: repeat(2, 1fr); }
+#cross-rapida .path .btn { margin-top: 20px; }
+@media (max-width: 1000px) {
+  .fc-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .fc-row { padding: 22px 0; }
+  .fc-row ul, .fc-tricks { grid-template-columns: 1fr; }
+  .fc-row ul { gap: 16px; }
+}

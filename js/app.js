@@ -57,6 +57,10 @@
     { alg: "R' U F' U'", note: 'Meio invertido na camada de baixo do lado direito.' },
   ].map((t) => ({ ...t, title: t.alg, setup: 'x2 ' + inv(t.alg), mask: 'cross', view: 'iso' }));
 
+  /* atalhos da cruz com o branco embaixo (seção "cruz mais rápida") */
+  const CROSS_SHORTCUTS = ['F2 R2 D', "D R' D'", "R' F", "F D' L D"]
+    .map((alg) => ({ alg, setup: inv(alg), mask: 'cross', view: 'iso' }));
+
   const STEPS = [
     {
       title: 'Fazer uma cruz em uma face',
@@ -144,7 +148,7 @@
   const modeUrl = (m) => SITE_ROOT + (m === 'advanced' ? 'cfop/' : '');
   // a troca de modo muda o endereço sem recarregar: o link do timer precisa partir da raiz,
   // senão 'timer/' viraria /cfop/timer/
-  $$('.timer-link').forEach((link) => { link.href = SITE_ROOT + 'timer/'; });
+  $$('a[href="timer/"]').forEach((link) => { link.href = SITE_ROOT + 'timer/'; });
   const modeFromPath = () => (/\/cfop\/?$/.test(location.pathname) ? 'advanced' : 'basic');
 
   function switchMode(m, opts = {}) {
@@ -461,6 +465,16 @@
     });
   }
 
+  function renderFastCross() {
+    const names = D().crossColors;
+    $('#fc-colors').innerHTML = ['F', 'L', 'B', 'R']
+      .map((f, i) => `<li><i style="background:${Cube.COLORS[f]}"></i>${names[i]}</li>`).join('');
+    $('#fc-tricks').replaceChildren(...CROSS_SHORTCUTS.map((c, i) => {
+      const [title, note] = D().crossShortcuts[i];
+      return caseCard({ ...c, title, note }, { kicker: t('e.c1') });
+    }));
+  }
+
   /* ---------- biblioteca CFOP ---------- */
   const LIB = {
     cross: {
@@ -613,6 +627,7 @@
     renderNotation('#notation-grid', NOTATION_BASIC, D().notationBasic, t('x.notation'));
     renderNotation('#adv-notation-grid', NOTATION_ADV, D().notationAdv, t('x.notationCfop'));
     renderSteps();
+    renderFastCross();
     libCache = {};
     renderLib();
     if (player.el) player.mark();

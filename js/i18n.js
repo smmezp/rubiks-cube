@@ -105,6 +105,32 @@
     'e.not': 'Extra notation used in CFOP',
     'e.notP': '<code>Rw</code> (or <code>r</code>) turns the two right layers together; <code>Dw</code>, <code>Fw</code>, <code>Lw</code> follow the same idea. <code>S</code> is the middle slice between F and B (same direction as F). <code>x</code>, <code>y</code>, <code>z</code> rotate the whole cube (like R, U and F).',
 
+    'e.c1': "Stage 1 · Cross",
+    'x2.link': "How to make it faster ↓",
+    'x2.h2': "How to make the cross faster",
+    'x2.p': "A fast cross comes from planning, not from fast hands. The average best solution is under 6 moves and 99.9% of crosses fit in 7, so if yours takes 12, the gain is in finding a better path.",
+    'x2.g1': "While inspecting",
+    'x2.g1t1': "<strong>Find the 4 white edges first.</strong> Only then think about moves. An edge with white already on the bottom may need nothing at all.",
+    'x2.g1t2': "<strong>Plan a little more each week.</strong> Start with 2 edges, then 3, then the whole cross. Don’t try all 4 on day one.",
+    'x2.g1t3': "<strong>Compare two paths.</strong> Starting with a different edge often saves 2 or 3 moves.",
+    'x2.g2': "While solving",
+    'x2.g2t1': "<strong>Keep white on the bottom.</strong> You skip the cube flip and already see the pieces you need for F2L.",
+    'x2.g2t2': "<strong>Don’t stop between moves.</strong> You planned it, so go slower and do it all in one go.",
+    'x2.g2t3': "<strong>Don’t rotate the whole cube.</strong> Turning D brings the slot to the edge and your hands stay in place.",
+    'x2.g3': "When you finish",
+    'x2.g3t1': "<strong>Don’t check the bottom.</strong> If the side colors match the centers, the cross is right.",
+    'x2.g3t2': "<strong>Watch one corner.</strong> Follow a white corner during the last moves and you start F2L without pausing.",
+    'x2.g3t3': "<strong>Went wrong? Review it.</strong> Scramble the same way again and look for a shorter path.",
+    'x2.order': "<strong>Learn the color order.</strong> With white on the bottom, seen from above and going clockwise:",
+    'x2.tricks': "4 shortcuts that save moves",
+    'x2.tricksP': "White on the bottom, as in a real solve. Tap one to watch it on the 3D cube.",
+    'x2.train': "A 10-minute training routine",
+    'x2.tr1': "<strong>No clock (5 crosses).</strong> Take as long as you want to plan the whole cross, then solve it.",
+    'x2.tr2': "<strong>Eyes closed (3 crosses).</strong> Plan, close your eyes and solve. It shows whether you really planned everything.",
+    'x2.tr3': "<strong>With 15 s (5 crosses).</strong> Turn on inspection in the timer and plan as much as you can in that time.",
+    'x2.tr4': "<strong>Timing only the cross.</strong> Create a separate session in the timer and stop as soon as the cross is done. A good goal is 3 seconds.",
+    'x2.btn': "Train in the timer",
+
     'l.eyebrow': 'Complete reference',
     'l.h2': 'Algorithm library',
     'l.p': 'Yellow on top, white on the bottom, blue in front. Click any case to watch the cube execute the algorithm.',
@@ -312,6 +338,32 @@
     'e.not': 'Notação extra usada no CFOP',
     'e.notP': '<code>Rw</code> (ou <code>r</code>) gira as duas camadas da direita juntas; <code>Dw</code>, <code>Fw</code>, <code>Lw</code> seguem a mesma ideia. <code>S</code> é a camada do meio entre F e B (mesmo sentido de F). <code>x</code>, <code>y</code>, <code>z</code> giram o cubo inteiro (como R, U e F).',
 
+    'e.c1': "Etapa 1 · Cruz",
+    'x2.link': "Como fazer mais rápido ↓",
+    'x2.h2': "Como fazer a cruz mais rápido",
+    'x2.p': "Cruz rápida vem de planejar, não de girar rápido. A melhor solução tem em média menos de 6 movimentos, e 99,9% das cruzes cabem em 7. Se a sua leva 12, o ganho está em achar um caminho melhor.",
+    'x2.g1': "Na inspeção",
+    'x2.g1t1': "<strong>Ache os 4 meios brancos primeiro.</strong> Só depois pense nos movimentos. Um meio com o branco já embaixo pode não precisar de nada.",
+    'x2.g1t2': "<strong>Planeje um pouco mais a cada semana.</strong> Comece com 2 meios, depois 3, depois a cruz inteira. Não tente os 4 no primeiro dia.",
+    'x2.g1t3': "<strong>Compare dois caminhos.</strong> Começar por outro meio muitas vezes economiza 2 ou 3 movimentos.",
+    'x2.g2': "Na hora de fazer",
+    'x2.g2t1': "<strong>Deixe o branco embaixo.</strong> Você não precisa virar o cubo e já enxerga as peças do F2L.",
+    'x2.g2t2': "<strong>Não pare entre os movimentos.</strong> Você já planejou: gire mais devagar e faça tudo de uma vez.",
+    'x2.g2t3': "<strong>Não gire o cubo inteiro.</strong> Um giro de D leva a vaga até o meio, e suas mãos ficam no lugar.",
+    'x2.g3': "Ao terminar",
+    'x2.g3t1': "<strong>Não confira embaixo.</strong> Se as cores dos lados batem com os centros, a cruz está certa.",
+    'x2.g3t2': "<strong>Fique de olho em um canto.</strong> Acompanhe um canto branco nos últimos movimentos e comece o F2L sem pausa.",
+    'x2.g3t3': "<strong>Saiu ruim? Reveja.</strong> Embaralhe igual de novo e procure um caminho mais curto.",
+    'x2.order': "<strong>Decore a ordem das cores.</strong> Com o branco embaixo, olhando de cima, no sentido horário:",
+    'x2.tricks': "4 atalhos que economizam movimentos",
+    'x2.tricksP': "Com o branco embaixo, como na resolução de verdade. Toque em um para ver no cubo 3D.",
+    'x2.train': "Treino de 10 minutos",
+    'x2.tr1': "<strong>Sem relógio (5 cruzes).</strong> Leve o tempo que quiser para planejar a cruz inteira e só então faça.",
+    'x2.tr2': "<strong>De olhos fechados (3 cruzes).</strong> Planeje, feche os olhos e faça. Isso mostra se você planejou tudo mesmo.",
+    'x2.tr3': "<strong>Com 15 s (5 cruzes).</strong> Ligue a inspeção no timer e planeje o máximo que der nesse tempo.",
+    'x2.tr4': "<strong>Cronometrando só a cruz.</strong> Crie uma sessão separada no timer e pare assim que a cruz ficar pronta. Uma boa meta é 3 segundos.",
+    'x2.btn': "Treinar no timer",
+
     'l.eyebrow': 'Referência completa',
     'l.h2': 'Biblioteca de algoritmos',
     'l.p': 'Amarelo em cima, branco embaixo, azul na frente. Clique em qualquer caso para ver o cubo executando o algoritmo.',
@@ -425,6 +477,20 @@
   en.notationAdv = ['Two right layers', 'Rw counterclockwise', 'Two left layers', 'Two bottom layers', 'Two front layers', 'Slice between F and B', 'Whole cube, like R', 'Whole cube, like U', 'Whole cube, like F'];
   pt.notationAdv = ['Duas camadas da direita', 'Rw anti-horário', 'Duas da esquerda', 'Duas de baixo', 'Duas da frente', 'Fatia entre F e B', 'Cubo todo, como R', 'Cubo todo, como U', 'Cubo todo, como F'];
 
+  en.crossColors = ['Blue', 'Orange', 'Green', 'Red'];
+  pt.crossColors = ['Azul', 'Laranja', 'Verde', 'Vermelho'];
+  en.crossShortcuts = [
+    ['Leave the lining up for last', 'Place the edges in the right order, even if they’re off the centers. One D at the end fixes them all.'],
+    ['Bring the slot to the edge', 'D moves the empty slot under the edge, R’ inserts it and D’ puts the cross back.'],
+    ['One turn, two edges', 'The turn that inserts the red edge also leaves the blue one ready to go in.'],
+    ['Flipped edge', 'It’s in the right spot but white faces you. No need to take it up and start over: 4 moves.'],
+  ];
+  pt.crossShortcuts = [
+    ['Alinhe só no final', 'Coloque os meios na ordem certa, mesmo fora dos centros. Um D no fim acerta todos.'],
+    ['Leve a vaga até o meio', 'D põe a vaga embaixo do meio, R’ encaixa e D’ devolve a cruz ao lugar.'],
+    ['Um giro, dois meios', 'O giro que encaixa o meio vermelho já deixa o azul pronto para entrar.'],
+    ['Meio invertido', 'Ele está no lugar, mas com o branco para você. Não precisa subir e recomeçar: são 4 movimentos.'],
+  ];
   en.crossTips = ['Edge in the middle layer, white facing front.', 'Edge in the 2nd layer, on the other side.', 'White edge on the bottom: a half turn brings it up.', 'Move the edge out of the way with U2 so you don’t break the cross.', 'Edge in place but flipped (white facing sideways).', 'Flipped edge in the bottom layer, on the right side.'];
   pt.crossTips = ['Meio na camada do meio, branco virado para a frente.', 'Meio na 2ª camada, do outro lado.', 'Meio branco embaixo: meia-volta traz para cima.', 'Tire o meio do caminho com U2 para não desmontar a cruz.', 'Meio no lugar, porém invertido (branco para o lado).', 'Meio invertido na camada de baixo do lado direito.'];
 
